@@ -1,0 +1,15 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+*.egg-info/
+/data/
+/models/
+/runs/
+*.task
+*.wav
+*.mp4
+*.mov
+*.avi
