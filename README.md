@@ -2,6 +2,8 @@
 
 Compare audio-only and audio-visual recognition of three spoken commands: **wave**, **nod**, and **turn**. OpenCV extracts timestamped mouth crops, a small classifier tests the value of the visual input, and a local OSC bridge sends predicted commands to Unreal Engine.
 
+![Audio-visual command pipeline from a recorded utterance through audio and OpenCV features, command classification, and OSC to a planned MetaHuman animation.](docs/figures/command-pipeline.png)
+
 ## Setup
 
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/). FFmpeg is needed to extract WAV audio from recordings.
@@ -33,6 +35,8 @@ ffmpeg -i data/wave-01.mp4 -vn -ac 1 -ar 16000 -c:a pcm_s16le data/wave-01.wav
 The crop directory contains grayscale PNGs and a `frames.csv` index. Each row records a timestamp in milliseconds and a relative crop path. An empty path marks a frame where the tracker missed the mouth. For video files, timestamps come from OpenCV playback positions, with a frame-rate fallback. Choose a new output folder for each run. The webcam mode saves crops and the index. Use a video with an audio track for paired samples.
 
 ## 2. Compare audio and audio-visual accuracy
+
+![Paired experiment comparing command accuracy and inference time on the same held-out clips in clean and noisy audio conditions.](docs/figures/paired-evaluation.png)
 
 Create `data/manifest.csv` with one row per utterance. Paths are relative to the manifest. This example shows two commands and the smallest split layout. Record multiple train and test clips for each command, including `turn` for the full demo.
 
